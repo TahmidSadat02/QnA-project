@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #fafafa;
+  --bg-dark: #111110;
+  --surface-light: #ffffff;
+  --surface-dark: #191917;
+  --surface-muted-light: #f3f3f1;
+  --surface-muted-dark: #22221f;
+  --text-light: #171715;
+  --text-dark: #efefec;
+  --text-muted-light: #5c5c57;
+  --text-muted-dark: #a6a69e;
+  --border-light: #e2e2dd;
+  --border-dark: #2f2f2b;
+  --border-strong-light: #767670;
+  --border-strong-dark: #6d6d66;
+  --accent-light: #171715;
+  --accent-dark: #efefec;
+  --accent-text-light: #fafafa;
+  --accent-text-dark: #111110;
+  --danger-light: #a61d24;
+  --danger-dark: #ff8a80;
+  --focus-light: #0b57d0;
+  --focus-dark: #8ab4f8;
+
+  /* Fallback tokens for browsers without light-dark() support */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --accent: var(--accent-light);
+  --accent-text: var(--accent-text-light);
+  --danger: var(--danger-light);
+  --focus: var(--focus-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent: var(--accent-dark);
+    --accent-text: var(--accent-text-dark);
+    --danger: var(--danger-dark);
+    --focus: var(--focus-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-muted: light-dark(
+      var(--surface-muted-light),
+      var(--surface-muted-dark)
+    );
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(
+      var(--border-strong-light),
+      var(--border-strong-dark)
+    );
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-text: light-dark(
+      var(--accent-text-light),
+      var(--accent-text-dark)
+    );
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --focus: light-dark(var(--focus-light), var(--focus-dark));
+  }
+
+  /* Reflect manual <meta name="color-scheme"> override back into CSS */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--accent);
+}
+
+/* Fallback variables when explicit theme override is set without light-dark() */
+@supports not (color: light-dark(white, black)) {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-muted: var(--surface-muted-light);
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --accent: var(--accent-light);
+    --accent-text: var(--accent-text-light);
+    --danger: var(--danger-light);
+    --focus: var(--focus-light);
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent: var(--accent-dark);
+    --accent-text: var(--accent-text-dark);
+    --danger: var(--danger-dark);
+    --focus: var(--focus-dark);
+  }
+}
+
+/* Theme toggle label visibility driven purely by <meta> + prefers-color-scheme */
+.theme-label-to-light {
+  display: none;
+}
+
+.theme-label-to-dark {
+  display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .theme-label-to-dark {
+    display: none;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .theme-label-to-light {
+    display: inline;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .theme-label-to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .theme-label-to-light {
+  display: inline;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .theme-label-to-light {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .theme-label-to-dark {
+  display: inline;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+  }
+
+  textarea,
+  input,
+  button {
+    font: inherit;
+  }
+
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Custom pill switch wrapping a native accessible checkbox with role="switch" */
+.switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.switch-track::after {
+  content: "";
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 9999px;
+  background-color: var(--text);
+  transform: translateX(0.18rem);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.switch-input:checked + .switch-track {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch-input:checked + .switch-track::after {
+  background-color: var(--accent-text);
+  transform: translateX(1.38rem);
+}
+
+.switch-input:focus-visible + .switch-track {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.switch-input:disabled + .switch-track {
+  opacity: 0.6;
+}
