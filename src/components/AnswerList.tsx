@@ -143,7 +143,7 @@ export function AnswerList({
                       />
                     </div>
                   ) : (
-                    <p className="mt-2 whitespace-pre-wrap break-words text-[0.95rem] font-normal leading-relaxed text-[var(--text)]">
+                    <p className="mt-2 whitespace-pre-wrap break-words text-[0.95rem] font-normal leading-[1.68] text-[var(--text)]">
                       {answer.text}
                     </p>
                   )}

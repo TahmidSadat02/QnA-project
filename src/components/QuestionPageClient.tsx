@@ -132,7 +132,7 @@ export function QuestionPageClient({
   if (questionState === "hidden" || questionState === "deleted") {
     return (
       <section className="question-card rounded-xl p-6 sm:p-8">
-        <h1 className="text-xl font-bold tracking-tight">
+        <h1 className="text-xl font-semibold tracking-tight">
           {questionState === "deleted" ? "Question deleted" : "Question hidden"}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -179,7 +179,7 @@ export function QuestionPageClient({
             onCancel={() => setIsEditingQuestion(false)}
           />
         ) : (
-          <h1 className="whitespace-pre-wrap break-words text-2xl font-bold leading-[1.4] tracking-[-0.015em] text-[var(--text)] sm:text-[1.7rem]">
+          <h1 className="whitespace-pre-wrap break-words text-2xl font-semibold leading-[1.5] tracking-[-0.015em] text-[var(--text)] sm:text-[1.7rem]">
             {question.text}
           </h1>
         )}

@@ -7,7 +7,7 @@ export function Header() {
       <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center text-base font-bold tracking-tight text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight text-[var(--text)] transition-colors hover:text-[var(--accent)]"
         >
           Shudhai
         </Link>

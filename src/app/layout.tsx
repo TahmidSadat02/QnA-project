@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import { Hind_Siliguri, Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-hind-siliguri",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Shudhai",
@@ -11,14 +26,14 @@ const COLOR_SCHEME_INIT_SCRIPT = `(function(){try{var v=localStorage.getItem("co
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${hindSiliguri.variable}`}>
       <head>
         <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
         />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col font-sans">
         <Header />
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
           {children}

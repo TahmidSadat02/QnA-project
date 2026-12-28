@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <section className="question-card rounded-xl p-6 sm:p-8">
-      <h1 className="text-xl font-bold tracking-tight">Question not found</h1>
+      <h1 className="text-xl font-semibold tracking-tight">Question not found</h1>
       <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
         This question does not exist or has been hidden after community reports.
       </p>

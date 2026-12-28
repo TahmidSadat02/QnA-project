@@ -153,7 +153,7 @@ export function QuestionList({
                 ) : (
                   <Link
                     href={`/q/${question.id}`}
-                    className="block whitespace-pre-wrap break-words text-xl font-bold leading-[1.45] tracking-[-0.01em] text-[var(--text)] transition-colors hover:text-[var(--accent)] sm:text-[1.35rem]"
+                    className="block whitespace-pre-wrap break-words text-xl font-semibold leading-[1.55] tracking-[-0.01em] text-[var(--text)] transition-colors hover:text-[var(--accent)] sm:text-[1.35rem]"
                   >
                     {question.text}
                   </Link>

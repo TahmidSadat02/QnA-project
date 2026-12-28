@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;
+}
+
+@property --splash-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --splash-blur-base {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --splash-blur-center {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -51,6 +73,26 @@
   --danger-light: #b42318;
   --danger-dark: #ff8a80;
 
+  /* Theme-aware foggy glass splash tokens (follow manual toggle + OS scheme) */
+  --splash-base-rgb-light: 248 249 247;
+  --splash-base-rgb-dark: 14 15 14;
+  --splash-fog-center-rgb-light: 255 255 255;
+  --splash-fog-center-rgb-dark: 22 24 22;
+  --splash-fog-mid-rgb-light: 246 247 245;
+  --splash-fog-mid-rgb-dark: 16 18 16;
+  --splash-fog-edge-rgb-light: 241 242 239;
+  --splash-fog-edge-rgb-dark: 14 15 14;
+  --splash-base-max-alpha: 0.36;
+  --splash-center-max-alpha: 0.72;
+  --splash-mid-max-alpha: 0.42;
+  --splash-edge-max-alpha: 0.14;
+  --splash-accent-glow-light: rgba(15, 118, 110, 0.1);
+  --splash-accent-glow-dark: rgba(45, 212, 191, 0.11);
+  --splash-fallback-bg-light: rgba(248, 249, 247, 0.94);
+  --splash-fallback-bg-dark: rgba(14, 15, 14, 0.94);
+  --splash-grain-opacity-light: 0.03;
+  --splash-grain-opacity-dark: 0.04;
+
   /* Fallback tokens for browsers without light-dark() support */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
@@ -70,6 +112,13 @@
   --accent-text: var(--accent-text-light);
   --danger: var(--danger-light);
   --focus: var(--accent-light);
+  --splash-base-rgb: var(--splash-base-rgb-light);
+  --splash-fog-center-rgb: var(--splash-fog-center-rgb-light);
+  --splash-fog-mid-rgb: var(--splash-fog-mid-rgb-light);
+  --splash-fog-edge-rgb: var(--splash-fog-edge-rgb-light);
+  --splash-accent-glow: var(--splash-accent-glow-light);
+  --splash-fallback-bg: var(--splash-fallback-bg-light);
+  --splash-grain-opacity: var(--splash-grain-opacity-light);
 
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
@@ -90,6 +139,17 @@
     --accent-text: var(--accent-text-dark);
     --danger: var(--danger-dark);
     --focus: var(--accent-dark);
+    --splash-base-rgb: var(--splash-base-rgb-dark);
+    --splash-fog-center-rgb: var(--splash-fog-center-rgb-dark);
+    --splash-fog-mid-rgb: var(--splash-fog-mid-rgb-dark);
+    --splash-fog-edge-rgb: var(--splash-fog-edge-rgb-dark);
+    --splash-base-max-alpha: 0.44;
+    --splash-center-max-alpha: 0.76;
+    --splash-mid-max-alpha: 0.46;
+    --splash-edge-max-alpha: 0.16;
+    --splash-accent-glow: var(--splash-accent-glow-dark);
+    --splash-fallback-bg: var(--splash-fallback-bg-dark);
+    --splash-grain-opacity: var(--splash-grain-opacity-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -129,17 +189,43 @@
     );
     --danger: light-dark(var(--danger-light), var(--danger-dark));
     --focus: light-dark(var(--accent-light), var(--accent-dark));
+    --splash-accent-glow: light-dark(
+      var(--splash-accent-glow-light),
+      var(--splash-accent-glow-dark)
+    );
+    --splash-fallback-bg: light-dark(
+      var(--splash-fallback-bg-light),
+      var(--splash-fallback-bg-dark)
+    );
   }
 
   /* Reflect manual <meta name="color-scheme"> override back into CSS */
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
     --card-shadow: var(--card-shadow-dark);
+    --splash-base-rgb: var(--splash-base-rgb-dark);
+    --splash-fog-center-rgb: var(--splash-fog-center-rgb-dark);
+    --splash-fog-mid-rgb: var(--splash-fog-mid-rgb-dark);
+    --splash-fog-edge-rgb: var(--splash-fog-edge-rgb-dark);
+    --splash-base-max-alpha: 0.44;
+    --splash-center-max-alpha: 0.76;
+    --splash-mid-max-alpha: 0.46;
+    --splash-edge-max-alpha: 0.16;
+    --splash-grain-opacity: var(--splash-grain-opacity-dark);
   }
 
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
     --card-shadow: var(--card-shadow-light);
+    --splash-base-rgb: var(--splash-base-rgb-light);
+    --splash-fog-center-rgb: var(--splash-fog-center-rgb-light);
+    --splash-fog-mid-rgb: var(--splash-fog-mid-rgb-light);
+    --splash-fog-edge-rgb: var(--splash-fog-edge-rgb-light);
+    --splash-base-max-alpha: 0.36;
+    --splash-center-max-alpha: 0.72;
+    --splash-mid-max-alpha: 0.42;
+    --splash-edge-max-alpha: 0.14;
+    --splash-grain-opacity: var(--splash-grain-opacity-light);
   }
 
   accent-color: var(--accent);
@@ -166,6 +252,8 @@
     --accent-text: var(--accent-text-light);
     --danger: var(--danger-light);
     --focus: var(--accent-light);
+    --splash-accent-glow: var(--splash-accent-glow-light);
+    --splash-fallback-bg: var(--splash-fallback-bg-light);
   }
 
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -187,6 +275,8 @@
     --accent-text: var(--accent-text-dark);
     --danger: var(--danger-dark);
     --focus: var(--accent-dark);
+    --splash-accent-glow: var(--splash-accent-glow-dark);
+    --splash-fallback-bg: var(--splash-fallback-bg-dark);
   }
 }
 
@@ -202,6 +292,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
     --card-shadow: var(--card-shadow-dark);
+    --splash-base-rgb: var(--splash-base-rgb-dark);
+    --splash-fog-center-rgb: var(--splash-fog-center-rgb-dark);
+    --splash-fog-mid-rgb: var(--splash-fog-mid-rgb-dark);
+    --splash-fog-edge-rgb: var(--splash-fog-edge-rgb-dark);
+    --splash-base-max-alpha: 0.44;
+    --splash-center-max-alpha: 0.76;
+    --splash-mid-max-alpha: 0.46;
+    --splash-edge-max-alpha: 0.16;
+    --splash-grain-opacity: var(--splash-grain-opacity-dark);
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -240,8 +339,7 @@
     background-color: var(--bg);
     color: var(--text);
     font-family:
-      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      "Noto Sans Bengali", "Kohinoor Bangla", "Nirmala UI", sans-serif;
+      var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -249,13 +347,18 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1.6;
     min-height: 100dvh;
   }
 
   textarea,
   input,
-  button {
+  button,
+  select {
     font: inherit;
+    font-family: inherit;
   }
 
   textarea {
@@ -327,4 +430,293 @@
 
 .switch-input:disabled + .switch-track {
   opacity: 0.6;
+}
+
+/*
+ * Home-page intro splash (2s dual-layer foggy glass).
+ *
+ * IMPORTANT: Never animate `opacity` on #shudhai-splash or any ancestor of
+ * the glass layers — doing so makes browsers drop/snap backdrop-filter blur.
+ * Instead, animate the registered @property blur radius and tint alpha
+ * directly on each glass layer, while text/glow/grain fade via opacity on
+ * separate sibling elements.
+ */
+html:not([data-splash="active"]) #shudhai-splash {
+  display: none;
+}
+
+/* Subtle accent wash sitting behind both glass layers (separate sibling) */
+.shudhai-splash-glow {
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 62% 50% at 50% 46%,
+    var(--splash-accent-glow) 0%,
+    transparent 72%
+  );
+}
+
+/* Layer A: full-screen light frosted blur (no opacity animation) */
+.shudhai-splash-base {
+  --splash-alpha: 0;
+  --splash-blur-base: 0px;
+  background-color: rgb(
+    var(--splash-base-rgb) /
+      calc(var(--splash-alpha) * var(--splash-base-max-alpha))
+  );
+  -webkit-backdrop-filter: blur(var(--splash-blur-base)) saturate(120%);
+  backdrop-filter: blur(var(--splash-blur-base)) saturate(120%);
+}
+
+/* Layer B: stronger center blur masked smoothly toward clearer edges */
+.shudhai-splash-center {
+  --splash-alpha: 0;
+  --splash-blur-center: 0px;
+  background: radial-gradient(
+    ellipse 68% 58% at 50% 48%,
+    rgb(
+        var(--splash-fog-center-rgb) /
+          calc(var(--splash-alpha) * var(--splash-center-max-alpha))
+      )
+      0%,
+    rgb(
+        var(--splash-fog-mid-rgb) /
+          calc(var(--splash-alpha) * var(--splash-mid-max-alpha))
+      )
+      44%,
+    rgb(
+        var(--splash-fog-edge-rgb) /
+          calc(var(--splash-alpha) * var(--splash-edge-max-alpha))
+      )
+      78%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(var(--splash-blur-center)) saturate(135%);
+  backdrop-filter: blur(var(--splash-blur-center)) saturate(135%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 48%,
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 38%,
+    rgba(0, 0, 0, 0.18) 72%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 48%,
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 38%,
+    rgba(0, 0, 0, 0.18) 72%,
+    transparent 100%
+  );
+}
+
+/* Very faint procedural grain (separate sibling) */
+.shudhai-splash-grain {
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+}
+
+/* Text element lives outside every backdrop-filter layer (opacity only) */
+.shudhai-splash-text {
+  opacity: 0;
+}
+
+/*
+ * 2000ms timeline:
+ *   0%  -> 20%  (0.4s): fade in, ease-out
+ *   20% -> 60%  (0.8s): hold at target blur & tint alpha
+ *   60% -> 100% (0.8s): fade out, cubic-bezier(0.4, 0, 0.2, 1)
+ */
+@keyframes shudhai-splash-base-anim {
+  0% {
+    --splash-blur-base: 0px;
+    --splash-alpha: 0;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    --splash-blur-base: 10px;
+    --splash-alpha: 1;
+    animation-timing-function: linear;
+  }
+  60% {
+    --splash-blur-base: 10px;
+    --splash-alpha: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    --splash-blur-base: 0px;
+    --splash-alpha: 0;
+  }
+}
+
+@keyframes shudhai-splash-center-anim {
+  0% {
+    --splash-blur-center: 0px;
+    --splash-alpha: 0;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    --splash-blur-center: 34px;
+    --splash-alpha: 1;
+    animation-timing-function: linear;
+  }
+  60% {
+    --splash-blur-center: 34px;
+    --splash-alpha: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    --splash-blur-center: 0px;
+    --splash-alpha: 0;
+  }
+}
+
+@keyframes shudhai-splash-glow-anim {
+  0% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  60% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shudhai-splash-grain-anim {
+  0% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    opacity: var(--splash-grain-opacity);
+    animation-timing-function: linear;
+  }
+  60% {
+    opacity: var(--splash-grain-opacity);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Text fades in slightly later (0.2s -> 0.56s) and out slightly earlier (1.12s -> 1.72s) */
+@keyframes shudhai-splash-text-anim {
+  0%,
+  10% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  28% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  56% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+
+html[data-splash="active"]
+  #shudhai-splash:not([data-skipping="true"])
+  .shudhai-splash-base {
+  animation: shudhai-splash-base-anim 2000ms forwards;
+}
+
+html[data-splash="active"]
+  #shudhai-splash:not([data-skipping="true"])
+  .shudhai-splash-center {
+  animation: shudhai-splash-center-anim 2000ms forwards;
+}
+
+html[data-splash="active"]
+  #shudhai-splash:not([data-skipping="true"])
+  .shudhai-splash-glow {
+  animation: shudhai-splash-glow-anim 2000ms forwards;
+}
+
+html[data-splash="active"]
+  #shudhai-splash:not([data-skipping="true"])
+  .shudhai-splash-grain {
+  animation: shudhai-splash-grain-anim 2000ms forwards;
+}
+
+html[data-splash="active"]
+  #shudhai-splash:not([data-skipping="true"])
+  .shudhai-splash-text {
+  animation: shudhai-splash-text-anim 2000ms forwards;
+}
+
+/* Tap-to-skip: smooth 0.3s fade-out of blur, tint alpha, and siblings */
+#shudhai-splash[data-skipping="true"] {
+  pointer-events: none;
+}
+
+#shudhai-splash[data-skipping="true"] .shudhai-splash-base {
+  transition:
+    --splash-blur-base 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --splash-alpha 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#shudhai-splash[data-skipping="true"] .shudhai-splash-center {
+  transition:
+    --splash-blur-center 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --splash-alpha 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#shudhai-splash[data-skipping="true"] .shudhai-splash-glow,
+#shudhai-splash[data-skipping="true"] .shudhai-splash-grain,
+#shudhai-splash[data-skipping="true"] .shudhai-splash-text {
+  transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .shudhai-splash-base {
+    background-color: var(--splash-fallback-bg);
+    opacity: 0;
+  }
+
+  .shudhai-splash-center {
+    background: radial-gradient(
+      ellipse 68% 58% at 50% 48%,
+      rgb(var(--splash-fog-center-rgb) / 0.5) 0%,
+      transparent 100%
+    );
+    opacity: 0;
+  }
+
+  html[data-splash="active"]
+    #shudhai-splash:not([data-skipping="true"])
+    .shudhai-splash-base,
+  html[data-splash="active"]
+    #shudhai-splash:not([data-skipping="true"])
+    .shudhai-splash-center {
+    animation: shudhai-splash-glow-anim 2000ms forwards;
+  }
+
+  #shudhai-splash[data-skipping="true"] .shudhai-splash-base,
+  #shudhai-splash[data-skipping="true"] .shudhai-splash-center {
+    transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shudhai-splash {
+    display: none !important;
+    animation: none !important;
+  }
 }
