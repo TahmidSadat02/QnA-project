@@ -6,6 +6,7 @@ export const QUESTION_EDIT_WINDOW_MS = QUESTION_EDIT_WINDOW_MINUTES * 60 * 1000;
 
 export const QUESTIONS_PER_HOUR_LIMIT = 5;
 export const ANSWERS_PER_HOUR_LIMIT = 20;
+export const POLL_PER_HOUR_LIMIT = 600;
 
 export const AUTO_HIDE_REPORT_THRESHOLD = 3;
 
@@ -39,6 +40,11 @@ export interface AnswerDTO {
 export interface QuestionListResponse {
   questions: QuestionDTO[];
   next_cursor: string | null;
+}
+
+export interface QuestionPollResponse {
+  count: number;
+  questions: QuestionDTO[];
 }
 
 export interface QuestionDetailResponse {

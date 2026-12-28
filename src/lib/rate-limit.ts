@@ -1,9 +1,14 @@
 import "server-only";
 
 import { getSupabaseServerClient } from "./supabase/server";
-import { ANSWERS_PER_HOUR_LIMIT, QUESTIONS_PER_HOUR_LIMIT } from "./types";
+import {
+  ANSWERS_PER_HOUR_LIMIT,
+  POLL_PER_HOUR_LIMIT,
+  QUESTIONS_PER_HOUR_LIMIT,
+} from "./types";
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
+const pollWindows = new Map<string, { count: number; resetAt: number }>();
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -108,4 +113,51 @@ export function checkAnswerRateLimit(
     ctx,
     ANSWERS_PER_HOUR_LIMIT
   );
+}
+
+/**
+ * Generous hourly rate limit for read-only polling endpoints, keyed by
+ * anonymous token hash (no raw tokens or IPs stored).
+ */
+export function checkPollRateLimit(ctx: RateLimitContext): RateLimitResult {
+  const now = Date.now();
+
+  if (pollWindows.size > 5000) {
+    for (const [key, entry] of pollWindows.entries()) {
+      if (entry.resetAt <= now) {
+        pollWindows.delete(key);
+      }
+    }
+  }
+
+  const existing = pollWindows.get(ctx.tokenHash);
+  if (!existing || existing.resetAt <= now) {
+    pollWindows.set(ctx.tokenHash, {
+      count: 1,
+      resetAt: now + ONE_HOUR_MS,
+    });
+    return {
+      allowed: true,
+      limit: POLL_PER_HOUR_LIMIT,
+      remaining: POLL_PER_HOUR_LIMIT - 1,
+      retryAfterSeconds: 0,
+    };
+  }
+
+  if (existing.count >= POLL_PER_HOUR_LIMIT) {
+    return {
+      allowed: false,
+      limit: POLL_PER_HOUR_LIMIT,
+      remaining: 0,
+      retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+    };
+  }
+
+  existing.count += 1;
+  return {
+    allowed: true,
+    limit: POLL_PER_HOUR_LIMIT,
+    remaining: Math.max(0, POLL_PER_HOUR_LIMIT - existing.count),
+    retryAfterSeconds: 0,
+  };
 }

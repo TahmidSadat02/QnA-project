@@ -1,8 +1,12 @@
 import type { NextRequest } from "next/server";
 import { handleApiError, noStoreJson, parseJsonBody } from "@/lib/http";
-import { generateAnonToken, getOptionalViewerHash } from "@/lib/identity";
+import {
+  getOptionalViewerHash,
+  getOrCreateIdentity,
+} from "@/lib/identity";
 import { checkContentModeration } from "@/lib/moderation";
 import { getQuestionWithVisibleAnswers, toQuestionDTO } from "@/lib/queries";
+import { checkPollRateLimit } from "@/lib/rate-limit";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import {
   QUESTION_EDIT_WINDOW_MINUTES,
@@ -30,13 +34,26 @@ const QUESTION_OWNER_COLUMNS =
 export async function GET(request: NextRequest, context: RouteContext) {
   try {
     const { id } = await context.params;
-    const viewerHash = getOptionalViewerHash(request);
-    const tokenToSet = viewerHash === null ? generateAnonToken() : null;
+    const identity = getOrCreateIdentity(request);
+    const rateLimit = checkPollRateLimit({ tokenHash: identity.hash });
+
+    if (!rateLimit.allowed) {
+      return noStoreJson(
+        { error: "Too many poll requests. Please slow down." },
+        {
+          status: 429,
+          tokenToSet: identity.tokenToSet,
+          headers: { "Retry-After": String(rateLimit.retryAfterSeconds) },
+        }
+      );
+    }
+
+    const viewerHash = identity.tokenToSet ? null : identity.hash;
 
     if (!isValidUuid(id)) {
       return noStoreJson(
         { error: "Invalid question ID." },
-        { status: 400, tokenToSet }
+        { status: 400, tokenToSet: identity.tokenToSet }
       );
     }
 
@@ -44,11 +61,11 @@ export async function GET(request: NextRequest, context: RouteContext) {
     if (!result) {
       return noStoreJson(
         { error: "Question not found." },
-        { status: 404, tokenToSet }
+        { status: 404, tokenToSet: identity.tokenToSet }
       );
     }
 
-    return noStoreJson(result, { tokenToSet });
+    return noStoreJson(result, { tokenToSet: identity.tokenToSet });
   } catch (error) {
     return handleApiError(error);
   }

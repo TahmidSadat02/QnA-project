@@ -6,6 +6,7 @@ import type {
   QuestionDetailResponse,
   QuestionDTO,
   QuestionListResponse,
+  QuestionPollResponse,
 } from "./types";
 import { encodeCursor, type FeedCursor } from "./validation";
 
@@ -138,6 +139,77 @@ export async function listQuestions(
     hasMore && lastRow ? encodeCursor(lastRow.created_at, lastRow.id) : null;
 
   return { questions, next_cursor: nextCursor };
+}
+
+/**
+ * Returns non-hidden questions newer than `after` (or newest visible questions
+ * if the feed is currently empty), without exposing hashes or private counts.
+ */
+export async function listNewerQuestions(
+  viewerHash: string | null,
+  after: FeedCursor | null,
+  limit = 20
+): Promise<QuestionPollResponse> {
+  const supabase = getSupabaseServerClient();
+
+  let query = supabase
+    .from("questions")
+    .select(QUESTION_SELECT_COLUMNS, { count: "exact" })
+    .eq("hidden", false);
+
+  if (after) {
+    // Both fields are strictly validated (ISO timestamp + UUID).
+    query = query.or(
+      `created_at.gt.${after.createdAt},and(created_at.eq.${after.createdAt},id.gt.${after.id})`
+    );
+  }
+
+  const { data, count, error } = await query
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw error;
+  }
+
+  const rows = (data ?? []) as QuestionRow[];
+  const countableIds = rows
+    .filter(
+      (row) =>
+        !row.answers_private ||
+        (viewerHash !== null && row.asker_hash === viewerHash)
+    )
+    .map((row) => row.id);
+
+  const countMap = new Map<string, number>();
+  if (countableIds.length > 0) {
+    const { data: countsData, error: countsError } = await supabase.rpc(
+      "get_visible_answer_counts",
+      { p_question_ids: countableIds }
+    );
+
+    if (countsError) {
+      throw countsError;
+    }
+
+    for (const item of (countsData ?? []) as AnswerCountRow[]) {
+      countMap.set(item.question_id, item.answer_count);
+    }
+  }
+
+  const questions = rows.map((row) => {
+    const canSeeCount =
+      !row.answers_private ||
+      (viewerHash !== null && row.asker_hash === viewerHash);
+    const answerCount = canSeeCount ? (countMap.get(row.id) ?? 0) : null;
+    return toQuestionDTO(row, viewerHash, answerCount);
+  });
+
+  return {
+    count: count ?? questions.length,
+    questions,
+  };
 }
 
 /**

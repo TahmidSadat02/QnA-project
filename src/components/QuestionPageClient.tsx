@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { formatRelativeTime } from "@/lib/format";
 import {
   QUESTION_EDIT_WINDOW_MS,
   QUESTION_MAX_LENGTH,
   type AnswerDTO,
+  type QuestionDetailResponse,
   type QuestionDTO,
 } from "@/lib/types";
 import { AnswerForm } from "./AnswerForm";
@@ -16,6 +17,7 @@ import { DeleteConfirm } from "./DeleteConfirm";
 import { InlineEditForm } from "./InlineEditForm";
 import { PrivacyToggle } from "./PrivacyToggle";
 import { ReportButton } from "./ReportButton";
+import { usePolling } from "./usePolling";
 
 interface QuestionPageClientProps {
   initialQuestion: QuestionDTO;
@@ -104,6 +106,39 @@ export function QuestionPageClient({
       return { ok: false, error: "Network error. Please try again." };
     }
   };
+
+  const pollQuestionAndAnswers = useCallback(
+    async (signal: AbortSignal) => {
+      const response = await fetch(`/api/questions/${question.id}`, {
+        cache: "no-store",
+        signal,
+      });
+
+      if (response.status === 404) {
+        setQuestionState("hidden");
+        return true;
+      }
+
+      if (!response.ok) {
+        return false;
+      }
+
+      const payload = (await response.json().catch(() => null)) as
+        | QuestionDetailResponse
+        | null;
+
+      if (!payload || !payload.question || !Array.isArray(payload.answers)) {
+        return false;
+      }
+
+      setQuestion(payload.question);
+      setAnswers(payload.answers);
+      return true;
+    },
+    [question.id]
+  );
+
+  usePolling(pollQuestionAndAnswers, questionState === "active");
 
   const handleAnswerCreated = (answer: AnswerDTO) => {
     setAnswers((prev) => [...prev, answer]);

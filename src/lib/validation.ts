@@ -10,6 +10,14 @@ export function isValidUuid(value: unknown): value is string {
   return typeof value === "string" && UUID_REGEX.test(value);
 }
 
+export function isValidIsoTimestamp(value: unknown): value is string {
+  return (
+    typeof value === "string" &&
+    ISO_TIMESTAMP_REGEX.test(value) &&
+    !Number.isNaN(Date.parse(value))
+  );
+}
+
 export function isValidReportTargetType(value: unknown): value is ReportTargetType {
   return value === "question" || value === "answer";
 }
