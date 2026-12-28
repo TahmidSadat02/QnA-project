@@ -16,6 +16,7 @@ interface QuestionRow {
   asker_hash: string;
   answers_private: boolean;
   created_at: string;
+  edited_at: string | null;
 }
 
 interface AnswerRow {
@@ -24,6 +25,7 @@ interface AnswerRow {
   text: string;
   answerer_hash: string;
   created_at: string;
+  edited_at: string | null;
 }
 
 interface AnswerCountRow {
@@ -32,9 +34,9 @@ interface AnswerCountRow {
 }
 
 const QUESTION_SELECT_COLUMNS =
-  "id, text, asker_hash, answers_private, created_at";
+  "id, text, asker_hash, answers_private, created_at, edited_at";
 const ANSWER_SELECT_COLUMNS =
-  "id, question_id, text, answerer_hash, created_at";
+  "id, question_id, text, answerer_hash, created_at, edited_at";
 
 export function toQuestionDTO(
   row: QuestionRow,
@@ -47,6 +49,7 @@ export function toQuestionDTO(
     text: row.text,
     answers_private: row.answers_private,
     created_at: row.created_at,
+    edited_at: row.edited_at ?? null,
     is_mine: isMine,
     answer_count: row.answers_private && !isMine ? null : answerCount,
   };
@@ -61,6 +64,7 @@ export function toAnswerDTO(
     question_id: row.question_id,
     text: row.text,
     created_at: row.created_at,
+    edited_at: row.edited_at ?? null,
     is_mine: viewerHash !== null && row.answerer_hash === viewerHash,
   };
 }

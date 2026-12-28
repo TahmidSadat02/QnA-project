@@ -92,7 +92,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
         text: validated.text,
         answerer_hash: identity.hash,
       })
-      .select("id, question_id, text, answerer_hash, created_at")
+      .select("id, question_id, text, answerer_hash, created_at, edited_at")
       .single();
 
     if (error) {
@@ -106,6 +106,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
         text: string;
         answerer_hash: string;
         created_at: string;
+        edited_at: string | null;
       },
       identity.hash
     );

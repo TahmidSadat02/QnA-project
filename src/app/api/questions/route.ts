@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
         text: validated.text,
         asker_hash: identity.hash,
       })
-      .select("id, text, asker_hash, answers_private, created_at")
+      .select("id, text, asker_hash, answers_private, created_at, edited_at")
       .single();
 
     if (error) {
@@ -106,6 +106,7 @@ export async function POST(request: NextRequest) {
         asker_hash: string;
         answers_private: boolean;
         created_at: string;
+        edited_at: string | null;
       },
       identity.hash,
       0

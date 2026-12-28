@@ -1,6 +1,9 @@
 export const QUESTION_MAX_LENGTH = 280;
 export const ANSWER_MAX_LENGTH = 500;
 
+export const QUESTION_EDIT_WINDOW_MINUTES = 15;
+export const QUESTION_EDIT_WINDOW_MS = QUESTION_EDIT_WINDOW_MINUTES * 60 * 1000;
+
 export const QUESTIONS_PER_HOUR_LIMIT = 5;
 export const ANSWERS_PER_HOUR_LIMIT = 20;
 
@@ -17,6 +20,7 @@ export interface QuestionDTO {
   text: string;
   answers_private: boolean;
   created_at: string;
+  edited_at: string | null;
   is_mine: boolean;
   /** null when answers_private is true and the viewer is not the asker. */
   answer_count: number | null;
@@ -28,6 +32,7 @@ export interface AnswerDTO {
   question_id: string;
   text: string;
   created_at: string;
+  edited_at: string | null;
   is_mine: boolean;
 }
 

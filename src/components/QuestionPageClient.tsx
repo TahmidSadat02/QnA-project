@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatRelativeTime } from "@/lib/format";
-import type { AnswerDTO, QuestionDTO } from "@/lib/types";
+import {
+  QUESTION_EDIT_WINDOW_MS,
+  QUESTION_MAX_LENGTH,
+  type AnswerDTO,
+  type QuestionDTO,
+} from "@/lib/types";
 import { AnswerForm } from "./AnswerForm";
 import { AnswerList } from "./AnswerList";
 import { Badge } from "./Badge";
+import { DeleteConfirm } from "./DeleteConfirm";
+import { InlineEditForm } from "./InlineEditForm";
 import { PrivacyToggle } from "./PrivacyToggle";
 import { ReportButton } from "./ReportButton";
 
@@ -21,7 +28,82 @@ export function QuestionPageClient({
 }: QuestionPageClientProps) {
   const [question, setQuestion] = useState<QuestionDTO>(initialQuestion);
   const [answers, setAnswers] = useState<AnswerDTO[]>(initialAnswers);
-  const [questionHidden, setQuestionHidden] = useState(false);
+  const [questionState, setQuestionState] = useState<
+    "active" | "hidden" | "deleted"
+  >("active");
+  const [isEditingQuestion, setIsEditingQuestion] = useState(false);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    const updateNow = () => setNowMs(Date.now());
+    const initTimer = window.setTimeout(updateNow, 0);
+    const interval = window.setInterval(updateNow, 30_000);
+    return () => {
+      window.clearTimeout(initTimer);
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  const canEditQuestion =
+    question.is_mine &&
+    nowMs !== null &&
+    !Number.isNaN(Date.parse(question.created_at)) &&
+    nowMs - Date.parse(question.created_at) <= QUESTION_EDIT_WINDOW_MS;
+
+  const handleSaveQuestion = async (
+    nextText: string
+  ): Promise<{ ok: true } | { ok: false; error: string }> => {
+    try {
+      const response = await fetch(`/api/questions/${question.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: nextText }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | (QuestionDTO & { error?: string })
+        | null;
+
+      if (!response.ok || !payload || typeof payload.id !== "string") {
+        return {
+          ok: false,
+          error: payload?.error ?? "Could not update question.",
+        };
+      }
+
+      setQuestion(payload);
+      setIsEditingQuestion(false);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "Network error. Please try again." };
+    }
+  };
+
+  const handleDeleteQuestion = async (): Promise<
+    { ok: true } | { ok: false; error: string }
+  > => {
+    try {
+      const response = await fetch(`/api/questions/${question.id}`, {
+        method: "DELETE",
+      });
+
+      const payload = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+
+      if (!response.ok) {
+        return {
+          ok: false,
+          error: payload?.error ?? "Could not delete question.",
+        };
+      }
+
+      setQuestionState("deleted");
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "Network error. Please try again." };
+    }
+  };
 
   const handleAnswerCreated = (answer: AnswerDTO) => {
     setAnswers((prev) => [...prev, answer]);
@@ -32,8 +114,14 @@ export function QuestionPageClient({
     );
   };
 
-  const handleAnswerHidden = (hiddenId: string) => {
-    setAnswers((prev) => prev.filter((item) => item.id !== hiddenId));
+  const handleAnswerUpdated = (updated: AnswerDTO) => {
+    setAnswers((prev) =>
+      prev.map((item) => (item.id === updated.id ? updated : item))
+    );
+  };
+
+  const handleAnswerRemoved = (removedId: string) => {
+    setAnswers((prev) => prev.filter((item) => item.id !== removedId));
     setQuestion((prev) =>
       prev.answer_count === null
         ? prev
@@ -41,12 +129,16 @@ export function QuestionPageClient({
     );
   };
 
-  if (questionHidden) {
+  if (questionState === "hidden" || questionState === "deleted") {
     return (
       <section className="question-card rounded-xl p-6 sm:p-8">
-        <h1 className="text-xl font-bold tracking-tight">Question hidden</h1>
+        <h1 className="text-xl font-bold tracking-tight">
+          {questionState === "deleted" ? "Question deleted" : "Question hidden"}
+        </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-          This question has been hidden after receiving community reports.
+          {questionState === "deleted"
+            ? "Your question and all of its answers have been permanently deleted."
+            : "This question has been hidden after receiving community reports."}
         </p>
         <Link
           href="/"
@@ -77,20 +169,59 @@ export function QuestionPageClient({
           </div>
         ) : null}
 
-        <h1 className="whitespace-pre-wrap break-words text-2xl font-bold leading-[1.4] tracking-[-0.015em] text-[var(--text)] sm:text-[1.7rem]">
-          {question.text}
-        </h1>
+        {isEditingQuestion ? (
+          <InlineEditForm
+            initialText={question.text}
+            maxLength={QUESTION_MAX_LENGTH}
+            label="question"
+            rows={4}
+            onSave={handleSaveQuestion}
+            onCancel={() => setIsEditingQuestion(false)}
+          />
+        ) : (
+          <h1 className="whitespace-pre-wrap break-words text-2xl font-bold leading-[1.4] tracking-[-0.015em] text-[var(--text)] sm:text-[1.7rem]">
+            {question.text}
+          </h1>
+        )}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4 text-xs text-[var(--text-muted)]">
-          <time dateTime={question.created_at} suppressHydrationWarning>
-            {formatRelativeTime(question.created_at)}
-          </time>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <time dateTime={question.created_at} suppressHydrationWarning>
+              {formatRelativeTime(question.created_at)}
+            </time>
+            {question.edited_at ? (
+              <>
+                <span aria-hidden="true">·</span>
+                <span title="Edited">edited</span>
+              </>
+            ) : null}
+          </div>
 
-          <ReportButton
-            targetType="question"
-            targetId={question.id}
-            onHidden={() => setQuestionHidden(true)}
-          />
+          <div className="flex flex-wrap items-center gap-1.5">
+            {question.is_mine && !isEditingQuestion ? (
+              <>
+                {canEditQuestion ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingQuestion(true)}
+                    aria-label="Edit this question"
+                    className="inline-flex min-h-8 items-center rounded px-2 text-xs text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--text)]"
+                  >
+                    Edit
+                  </button>
+                ) : null}
+                <DeleteConfirm
+                  targetType="question"
+                  onDelete={handleDeleteQuestion}
+                />
+              </>
+            ) : null}
+            <ReportButton
+              targetType="question"
+              targetId={question.id}
+              onHidden={() => setQuestionState("hidden")}
+            />
+          </div>
         </div>
 
         {question.is_mine ? (
@@ -106,7 +237,8 @@ export function QuestionPageClient({
         answers={answers}
         answersPrivate={question.answers_private}
         isAsker={question.is_mine}
-        onHidden={handleAnswerHidden}
+        onUpdated={handleAnswerUpdated}
+        onRemoved={handleAnswerRemoved}
       />
 
       <AnswerForm questionId={question.id} onCreated={handleAnswerCreated} />

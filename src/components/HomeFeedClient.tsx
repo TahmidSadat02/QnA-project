@@ -23,8 +23,14 @@ export function HomeFeedClient({
     setQuestions((prev) => [question, ...prev]);
   };
 
-  const handleHidden = (hiddenId: string) => {
-    setQuestions((prev) => prev.filter((item) => item.id !== hiddenId));
+  const handleUpdated = (updated: QuestionDTO) => {
+    setQuestions((prev) =>
+      prev.map((item) => (item.id === updated.id ? updated : item))
+    );
+  };
+
+  const handleRemoved = (removedId: string) => {
+    setQuestions((prev) => prev.filter((item) => item.id !== removedId));
   };
 
   const handleLoadMore = async () => {
@@ -72,7 +78,8 @@ export function HomeFeedClient({
         onLoadMore={() => {
           void handleLoadMore();
         }}
-        onHidden={handleHidden}
+        onUpdated={handleUpdated}
+        onRemoved={handleRemoved}
       />
     </div>
   );
