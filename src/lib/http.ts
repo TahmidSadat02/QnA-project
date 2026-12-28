@@ -66,7 +66,7 @@ export function handleApiError(error: unknown): NextResponse<{ error: string }> 
     );
   }
 
-  console.error("[Shudhai API error]", error);
+  console.error("[Enigma QnA API error]", error);
   return noStoreJson(
     { error: "Something went wrong. Please try again." },
     { status: 500 }

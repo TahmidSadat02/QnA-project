@@ -1,5 +1,5 @@
 /**
- * Single configurable banned-words file for Shudhai.
+ * Single configurable banned-words file for Enigma QnA.
  *
  * Edit the arrays below to add or remove blocked words and phrases.
  * Entries work for both Bangla script (Unicode) and Banglish (Bengali in
@@ -178,7 +178,7 @@ export interface ModerationResult {
 }
 
 const BLOCKED_MESSAGE =
-  "This text contains language that is not allowed on Shudhai.";
+  "This text contains language that is not allowed on Enigma QnA.";
 
 export function checkContentModeration(text: string): ModerationResult {
   const normalized = normalizeCommon(text);

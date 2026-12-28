@@ -42,7 +42,7 @@ async function FeedLoader() {
       cursor: null,
     });
   } catch (error) {
-    console.error("[Shudhai] Failed to load home feed:", error);
+    console.error("[Enigma QnA] Failed to load home feed:", error);
     return (
       <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5">
         <h1 className="text-base font-semibold tracking-tight">

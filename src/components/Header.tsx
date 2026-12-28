@@ -9,7 +9,7 @@ export function Header() {
           href="/"
           className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight text-[var(--text)] transition-colors hover:text-[var(--accent)]"
         >
-          Shudhai
+          Enigma QnA
         </Link>
         <ThemeToggle />
       </div>

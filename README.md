@@ -1,4 +1,4 @@
-# Shudhai
+# Enigma QnA
 
 Minimal, anonymous public Q&A web app built with Next.js (App Router), TypeScript, Tailwind CSS, and Supabase (PostgreSQL).
 

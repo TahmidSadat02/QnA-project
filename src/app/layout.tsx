@@ -18,8 +18,19 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "Shudhai",
+  title: "Enigma QnA",
   description: "Anonymous public Q&A. Ask freely, answer openly or privately.",
+  openGraph: {
+    title: "Enigma QnA",
+    description: "Anonymous public Q&A. Ask freely, answer openly or privately.",
+    type: "website",
+    siteName: "Enigma QnA",
+  },
+  twitter: {
+    card: "summary",
+    title: "Enigma QnA",
+    description: "Anonymous public Q&A. Ask freely, answer openly or privately.",
+  },
 };
 
 const COLOR_SCHEME_INIT_SCRIPT = `(function(){try{var v=localStorage.getItem("color-scheme");if(v==="light"||v==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",v);}}catch(e){}})();`;

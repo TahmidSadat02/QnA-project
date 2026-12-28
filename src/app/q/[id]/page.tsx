@@ -9,7 +9,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { isValidUuid } from "@/lib/validation";
 
 export const metadata: Metadata = {
-  title: "Question | Shudhai",
+  title: "Question | Enigma QnA",
 };
 
 interface QuestionPageProps {
@@ -47,7 +47,7 @@ async function QuestionLoader({ params }: QuestionPageProps) {
   try {
     data = await getQuestionWithVisibleAnswers(id, viewerHash);
   } catch (error) {
-    console.error("[Shudhai] Failed to load question:", error);
+    console.error("[Enigma QnA] Failed to load question:", error);
     return (
       <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5">
         <h1 className="text-base font-semibold tracking-tight">

@@ -149,7 +149,7 @@ export function SplashOverlay({
       ref={rootRef}
       id="shudhai-splash"
       role="dialog"
-      aria-label="Shudhai"
+      aria-label="Enigma QnA"
       tabIndex={-1}
       onClick={startSkip}
       onKeyDown={(event) => {
@@ -207,7 +207,7 @@ export function SplashOverlay({
 
       <div ref={textRef} className="shudhai-splash-text relative z-10 max-w-xl">
         <p className="text-[11px] font-normal uppercase tracking-[0.32em] text-[var(--text-muted)]">
-          Shudhai
+          Enigma QnA
         </p>
         <p className="mt-3.5 text-2xl font-light leading-[1.3] tracking-[-0.015em] text-[var(--text)] sm:text-4xl">
           Ask or answer any question

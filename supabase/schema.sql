@@ -1,4 +1,4 @@
--- Shudhai MVP Database Schema (Supabase / PostgreSQL)
+-- Enigma QnA MVP Database Schema (Supabase / PostgreSQL)
 -- Run this entire script in the Supabase SQL Editor for a fresh project.
 --
 -- Security model:
