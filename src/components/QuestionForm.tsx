@@ -86,21 +86,21 @@ export function QuestionForm({ onCreated }: QuestionFormProps) {
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
+      className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5"
     >
-      <h1 id={headingId} className="text-base font-semibold tracking-tight">
-        Ask a question
+      <h1
+        id={headingId}
+        className="text-sm font-semibold tracking-tight text-[var(--text-muted)]"
+      >
+        Ask anonymously
       </h1>
       <form
         onSubmit={handleSubmit}
         aria-labelledby={headingId}
         noValidate
-        className="mt-3"
+        className="mt-2.5"
       >
-        <label
-          htmlFor={fieldId}
-          className="visually-hidden"
-        >
+        <label htmlFor={fieldId} className="visually-hidden">
           Your question (maximum {QUESTION_MAX_LENGTH} characters)
         </label>
         <textarea
@@ -120,7 +120,7 @@ export function QuestionForm({ onCreated }: QuestionFormProps) {
             if (notice) setNotice(null);
           }}
           onKeyDown={handleKeyDown}
-          className="w-full resize-y rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2.5 leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)]"
+          className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)]"
         />
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -137,13 +137,13 @@ export function QuestionForm({ onCreated }: QuestionFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex min-h-11 items-center rounded-md bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-text)] transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="inline-flex min-h-10 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
           >
             {submitting ? "Posting..." : "Post question"}
           </button>
         </div>
 
-        <div className="mt-2 min-h-5" role="status" aria-live="polite">
+        <div className="mt-2 min-h-4" role="status" aria-live="polite">
           {error ? (
             <p id={errorId} className="text-xs text-[var(--danger)]">
               {error}

@@ -3,59 +3,102 @@
 :root {
   color-scheme: light dark;
 
-  --bg-light: #fafafa;
-  --bg-dark: #111110;
+  /* Light & dark neutral surfaces: distinct canvas vs. elevated question cards */
+  --bg-light: #f1f2ef;
+  --bg-dark: #0e0f0e;
   --surface-light: #ffffff;
-  --surface-dark: #191917;
-  --surface-muted-light: #f3f3f1;
-  --surface-muted-dark: #22221f;
-  --text-light: #171715;
-  --text-dark: #efefec;
-  --text-muted-light: #5c5c57;
-  --text-muted-dark: #a6a69e;
-  --border-light: #e2e2dd;
-  --border-dark: #2f2f2b;
-  --border-strong-light: #767670;
-  --border-strong-dark: #6d6d66;
-  --accent-light: #171715;
-  --accent-dark: #efefec;
-  --accent-text-light: #fafafa;
-  --accent-text-dark: #111110;
-  --danger-light: #a61d24;
+  --surface-dark: #191b19;
+  --surface-subtle-light: #f8f9f7;
+  --surface-subtle-dark: #141614;
+  --surface-muted-light: #e9ebe6;
+  --surface-muted-dark: #222522;
+
+  /* Typography */
+  --text-light: #161815;
+  --text-dark: #f0f2ee;
+  --text-muted-light: #545952;
+  --text-muted-dark: #a0a69d;
+
+  /* Borders & answer guide line */
+  --border-light: #dcdfd8;
+  --border-dark: #2c302b;
+  --border-strong-light: #9ca398;
+  --border-strong-dark: #4f554d;
+  --answer-line-light: #c8cec4;
+  --answer-line-dark: #383d36;
+
+  /* Neutral badges (never use the accent color) */
+  --badge-bg-light: #e9ece6;
+  --badge-bg-dark: #262925;
+  --badge-border-light: #d5d9d1;
+  --badge-border-dark: #373c35;
+  --badge-text-light: #434841;
+  --badge-text-dark: #c9cec6;
+
+  /* Subtle elevation for question cards */
+  --card-shadow-light: 0 1px 2px rgba(22, 24, 21, 0.05), 0 1px 6px rgba(22, 24, 21, 0.03);
+  --card-shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  /* Single accent color — reserved for buttons, links, focus, and active switch */
+  --accent-light: #0f766e;
+  --accent-dark: #2dd4bf;
+  --accent-hover-light: #115e59;
+  --accent-hover-dark: #5eead4;
+  --accent-text-light: #ffffff;
+  --accent-text-dark: #042f2e;
+
+  /* Functional error state only */
+  --danger-light: #b42318;
   --danger-dark: #ff8a80;
-  --focus-light: #0b57d0;
-  --focus-dark: #8ab4f8;
 
   /* Fallback tokens for browsers without light-dark() support */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
+  --surface-subtle: var(--surface-subtle-light);
   --surface-muted: var(--surface-muted-light);
   --text: var(--text-light);
   --text-muted: var(--text-muted-light);
   --border: var(--border-light);
   --border-strong: var(--border-strong-light);
+  --answer-line: var(--answer-line-light);
+  --badge-bg: var(--badge-bg-light);
+  --badge-border: var(--badge-border-light);
+  --badge-text: var(--badge-text-light);
+  --card-shadow: var(--card-shadow-light);
   --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
   --accent-text: var(--accent-text-light);
   --danger: var(--danger-light);
-  --focus: var(--focus-light);
+  --focus: var(--accent-light);
 
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
     --surface-muted: var(--surface-muted-dark);
     --text: var(--text-dark);
     --text-muted: var(--text-muted-dark);
     --border: var(--border-dark);
     --border-strong: var(--border-strong-dark);
+    --answer-line: var(--answer-line-dark);
+    --badge-bg: var(--badge-bg-dark);
+    --badge-border: var(--badge-border-dark);
+    --badge-text: var(--badge-text-dark);
+    --card-shadow: var(--card-shadow-dark);
     --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
     --accent-text: var(--accent-text-dark);
     --danger: var(--danger-dark);
-    --focus: var(--focus-dark);
+    --focus: var(--accent-dark);
   }
 
   @supports (color: light-dark(white, black)) {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-subtle: light-dark(
+      var(--surface-subtle-light),
+      var(--surface-subtle-dark)
+    );
     --surface-muted: light-dark(
       var(--surface-muted-light),
       var(--surface-muted-dark)
@@ -67,22 +110,36 @@
       var(--border-strong-light),
       var(--border-strong-dark)
     );
+    --answer-line: light-dark(var(--answer-line-light), var(--answer-line-dark));
+    --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+    --badge-border: light-dark(
+      var(--badge-border-light),
+      var(--badge-border-dark)
+    );
+    --badge-text: light-dark(var(--badge-text-light), var(--badge-text-dark));
+    --card-shadow: var(--card-shadow-light);
     --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(
+      var(--accent-hover-light),
+      var(--accent-hover-dark)
+    );
     --accent-text: light-dark(
       var(--accent-text-light),
       var(--accent-text-dark)
     );
     --danger: light-dark(var(--danger-light), var(--danger-dark));
-    --focus: light-dark(var(--focus-light), var(--focus-dark));
+    --focus: light-dark(var(--accent-light), var(--accent-dark));
   }
 
   /* Reflect manual <meta name="color-scheme"> override back into CSS */
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
+    --card-shadow: var(--card-shadow-dark);
   }
 
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
+    --card-shadow: var(--card-shadow-light);
   }
 
   accent-color: var(--accent);
@@ -93,29 +150,43 @@
   :root:has(> head > meta[name="color-scheme"][content="light"]) {
     --bg: var(--bg-light);
     --surface: var(--surface-light);
+    --surface-subtle: var(--surface-subtle-light);
     --surface-muted: var(--surface-muted-light);
     --text: var(--text-light);
     --text-muted: var(--text-muted-light);
     --border: var(--border-light);
     --border-strong: var(--border-strong-light);
+    --answer-line: var(--answer-line-light);
+    --badge-bg: var(--badge-bg-light);
+    --badge-border: var(--badge-border-light);
+    --badge-text: var(--badge-text-light);
+    --card-shadow: var(--card-shadow-light);
     --accent: var(--accent-light);
+    --accent-hover: var(--accent-hover-light);
     --accent-text: var(--accent-text-light);
     --danger: var(--danger-light);
-    --focus: var(--focus-light);
+    --focus: var(--accent-light);
   }
 
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
+    --surface-subtle: var(--surface-subtle-dark);
     --surface-muted: var(--surface-muted-dark);
     --text: var(--text-dark);
     --text-muted: var(--text-muted-dark);
     --border: var(--border-dark);
     --border-strong: var(--border-strong-dark);
+    --answer-line: var(--answer-line-dark);
+    --badge-bg: var(--badge-bg-dark);
+    --badge-border: var(--badge-border-dark);
+    --badge-text: var(--badge-text-dark);
+    --card-shadow: var(--card-shadow-dark);
     --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
     --accent-text: var(--accent-text-dark);
     --danger: var(--danger-dark);
-    --focus: var(--focus-dark);
+    --focus: var(--accent-dark);
   }
 }
 
@@ -129,6 +200,10 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --card-shadow: var(--card-shadow-dark);
+  }
+
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .theme-label-to-dark {
     display: none;
@@ -191,6 +266,12 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
+}
+
+.question-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
 }
 
 .visually-hidden {

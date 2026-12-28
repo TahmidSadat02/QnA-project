@@ -48,7 +48,7 @@ export function PrivacyToggle({
   };
 
   return (
-    <div className="mt-4 rounded-md border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+    <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
       <label
         htmlFor={inputId}
         className="flex cursor-pointer items-center justify-between gap-4"

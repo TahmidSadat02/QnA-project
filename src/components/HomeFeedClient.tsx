@@ -62,7 +62,7 @@ export function HomeFeedClient({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <QuestionForm onCreated={handleCreated} />
       <QuestionList
         questions={questions}

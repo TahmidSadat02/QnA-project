@@ -8,12 +8,12 @@ import { DEFAULT_FEED_LIMIT } from "@/lib/types";
 
 function FeedSkeleton() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="Loading feed">
-      <div className="h-44 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
-      <div className="space-y-3">
-        <div className="h-24 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
-        <div className="h-24 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
-        <div className="h-24 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
+    <div className="space-y-8" aria-busy="true" aria-label="Loading feed">
+      <div className="h-40 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]" />
+      <div className="space-y-5">
+        <div className="h-36 rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
+        <div className="h-36 rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
+        <div className="h-36 rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
       </div>
     </div>
   );

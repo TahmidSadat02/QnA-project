@@ -6,6 +6,7 @@ import { formatRelativeTime } from "@/lib/format";
 import type { AnswerDTO, QuestionDTO } from "@/lib/types";
 import { AnswerForm } from "./AnswerForm";
 import { AnswerList } from "./AnswerList";
+import { Badge } from "./Badge";
 import { PrivacyToggle } from "./PrivacyToggle";
 import { ReportButton } from "./ReportButton";
 
@@ -42,16 +43,14 @@ export function QuestionPageClient({
 
   if (questionHidden) {
     return (
-      <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6">
-        <h1 className="text-lg font-semibold tracking-tight">
-          Question hidden
-        </h1>
+      <section className="question-card rounded-xl p-6 sm:p-8">
+        <h1 className="text-xl font-bold tracking-tight">Question hidden</h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
           This question has been hidden after receiving community reports.
         </p>
         <Link
           href="/"
-          className="mt-5 inline-flex min-h-11 items-center rounded-md border border-[var(--border-strong)] px-4 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-muted)]"
+          className="mt-5 inline-flex min-h-10 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent-hover)]"
         >
           Back to feed
         </Link>
@@ -60,37 +59,32 @@ export function QuestionPageClient({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <Link
           href="/"
-          className="inline-flex min-h-10 items-center text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+          className="inline-flex min-h-9 items-center text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
         >
           Back to feed
         </Link>
       </div>
 
-      <article className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
-        <h1 className="whitespace-pre-wrap break-words text-lg font-normal leading-relaxed text-[var(--text)] sm:text-xl">
+      <article className="question-card rounded-xl p-6 sm:p-8">
+        {question.is_mine || question.answers_private ? (
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            {question.is_mine ? <Badge>Yours</Badge> : null}
+            {question.answers_private ? <Badge>Private answers</Badge> : null}
+          </div>
+        ) : null}
+
+        <h1 className="whitespace-pre-wrap break-words text-2xl font-bold leading-[1.4] tracking-[-0.015em] text-[var(--text)] sm:text-[1.7rem]">
           {question.text}
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <time dateTime={question.created_at} suppressHydrationWarning>
-              {formatRelativeTime(question.created_at)}
-            </time>
-            {question.answers_private ? (
-              <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[11px]">
-                Answers private
-              </span>
-            ) : null}
-            {question.is_mine ? (
-              <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[11px]">
-                Yours
-              </span>
-            ) : null}
-          </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4 text-xs text-[var(--text-muted)]">
+          <time dateTime={question.created_at} suppressHydrationWarning>
+            {formatRelativeTime(question.created_at)}
+          </time>
 
           <ReportButton
             targetType="question"
@@ -108,14 +102,14 @@ export function QuestionPageClient({
         ) : null}
       </article>
 
-      <AnswerForm questionId={question.id} onCreated={handleAnswerCreated} />
-
       <AnswerList
         answers={answers}
         answersPrivate={question.answers_private}
         isAsker={question.is_mine}
         onHidden={handleAnswerHidden}
       />
+
+      <AnswerForm questionId={question.id} onCreated={handleAnswerCreated} />
     </div>
   );
 }

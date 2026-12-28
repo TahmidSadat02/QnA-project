@@ -18,11 +18,14 @@ interface QuestionPageProps {
 
 function QuestionSkeleton() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="Loading question">
-      <div className="h-6 w-24 rounded bg-[var(--surface-muted)]" />
-      <div className="h-32 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
-      <div className="h-40 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
-      <div className="h-24 rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
+    <div className="space-y-8" aria-busy="true" aria-label="Loading question">
+      <div className="h-5 w-24 rounded bg-[var(--surface-muted)]" />
+      <div className="h-44 rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
+      <div className="ml-2 space-y-5 sm:ml-4">
+        <div className="h-20 border-l-2 border-[var(--answer-line)] pl-4" />
+        <div className="h-20 border-l-2 border-[var(--answer-line)] pl-4" />
+      </div>
+      <div className="h-40 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]" />
     </div>
   );
 }
