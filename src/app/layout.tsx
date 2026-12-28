@@ -23,8 +23,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
           {children}
         </main>
-        <footer className="mx-auto w-full max-w-2xl px-4 pb-8 pt-4 text-xs text-[var(--text-muted)] sm:px-6">
-          Fully anonymous. No accounts, no profiles.
+        <footer className="mx-auto w-full max-w-2xl space-y-1 px-4 pb-8 pt-4 text-xs leading-relaxed text-[var(--text-muted)] sm:px-6">
+          <p>Fully anonymous. No accounts, no profiles.</p>
+          <p>
+            Your posts are linked to this browser. If you clear cookies or
+            switch devices, you can no longer edit or delete them.
+          </p>
         </footer>
       </body>
     </html>

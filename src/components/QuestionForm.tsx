@@ -11,6 +11,7 @@ export function QuestionForm({ onCreated }: QuestionFormProps) {
   const headingId = useId();
   const fieldId = useId();
   const helperId = useId();
+  const privacyNoteId = useId();
   const errorId = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -81,7 +82,9 @@ export function QuestionForm({ onCreated }: QuestionFormProps) {
     }
   };
 
-  const describedBy = error ? `${helperId} ${errorId}` : helperId;
+  const describedBy = error
+    ? `${helperId} ${privacyNoteId} ${errorId}`
+    : `${helperId} ${privacyNoteId}`;
 
   return (
     <section
@@ -122,6 +125,14 @@ export function QuestionForm({ onCreated }: QuestionFormProps) {
           onKeyDown={handleKeyDown}
           className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)]"
         />
+
+        <p
+          id={privacyNoteId}
+          className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]"
+        >
+          Your posts are linked to this browser. If you clear cookies or switch
+          devices, you can no longer edit or delete them.
+        </p>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <span
